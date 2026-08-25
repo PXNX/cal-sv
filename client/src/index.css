@@ -109,3 +109,8 @@
 .calendar-event { background: color-mix(in oklch, var(--accent-soft) 84%, var(--paper)); }
 .calendar-event:hover { background: color-mix(in oklch, var(--accent-soft) 68%, var(--accent)); }
 .paper-noise { background-image: radial-gradient(oklch(0.29 0.03 160 / 0.06) 0.5px, transparent 0.6px); background-size: 5px 5px; }
+
+@media (max-width: 640px) {
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  .calendar-surface { border-radius: 0.9rem; }
+}

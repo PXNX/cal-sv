@@ -6,6 +6,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import AppointmentDialog from "@/components/AppointmentDialog";
 import DashboardLayout from "@/components/DashboardLayout";
 import DayAppointmentsDialog from "@/components/DayAppointmentsDialog";
+import InstallAppButton from "@/components/InstallAppButton";
 import MonthGrid from "@/components/MonthGrid";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -52,10 +53,12 @@ function Workspace() {
     title: string;
     location: string;
     url: string;
+    recurrenceFrequency: "none" | "daily" | "weekly" | "monthly";
+    recurrenceUntil: Date | null;
   }) => {
     try {
       if (selectedAppointment) {
-        await updateAppointment.mutateAsync({ id: selectedAppointment.id, ...values });
+        await updateAppointment.mutateAsync({ id: selectedAppointment.parentId, ...values });
         toast.success("Appointment refined");
       } else {
         await createAppointment.mutateAsync(values);
@@ -71,7 +74,7 @@ function Workspace() {
   const removeAppointment = async () => {
     if (!selectedAppointment) return;
     try {
-      await deleteAppointment.mutateAsync({ id: selectedAppointment.id });
+      await deleteAppointment.mutateAsync({ id: selectedAppointment.parentId });
       await invalidate();
       toast.success("Appointment removed");
       setDialogOpen(false);
@@ -91,6 +94,7 @@ function Workspace() {
           <p className="mt-3 max-w-xl text-sm leading-6 text-[color:var(--muted)]">Welcome back, {user?.name?.split(" ")[0] || "there"}. Keep your commitments clear, then share only what you choose.</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <InstallAppButton />
           <Button variant="outline" onClick={() => setLocation("/sharing")} className="border-[color:var(--line)] bg-[color:var(--paper)]">
             <Share2 className="mr-2 h-4 w-4" /> Share calendar
           </Button>

@@ -38,6 +38,10 @@ export const appointments = mysqlTable(
     title: varchar("title", { length: 240 }).notNull(),
     location: varchar("location", { length: 320 }),
     url: varchar("url", { length: 2048 }),
+    recurrenceFrequency: mysqlEnum("recurrenceFrequency", ["none", "daily", "weekly", "monthly"])
+      .notNull()
+      .default("none"),
+    recurrenceUntil: timestamp("recurrenceUntil"),
     createdAt: timestamp("createdAt").defaultNow().notNull(),
     updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   },

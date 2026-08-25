@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { format } from "date-fns";
 import { Check, Copy, Link2, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
+import InstallAppButton from "@/components/InstallAppButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -56,6 +57,7 @@ function SharingWorkspace() {
   return (
     <div className="paper-noise min-h-full p-1 sm:p-4">
       <header className="mb-8 max-w-3xl border-b border-[color:var(--line)] pb-6">
+        <div className="mb-5"><InstallAppButton /></div>
         <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--accent-strong)]">Bounded access</p>
         <h1 className="font-serif text-4xl leading-none tracking-[-0.055em] text-[color:var(--ink)] sm:text-5xl">Share the view, not the pen.</h1>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-[color:var(--muted)]">Each link is a unique, read-only doorway to your calendar. Anyone with a live link can see appointments; you can close that doorway at any moment.</p>

@@ -79,7 +79,7 @@ export default function MonthGrid({
                     aria-label={`${format(new Date(appointment.startsAt), "HH:mm")}, ${appointment.title}`}
                   >
                     <span className="block truncate text-[9px] font-bold leading-3 text-[color:var(--accent-strong)] sm:text-[10px]">
-                      {format(new Date(appointment.startsAt), "HH:mm")}
+                      {format(new Date(appointment.startsAt), "HH:mm")}{appointment.recurrenceFrequency !== "none" ? " · ↻" : ""}
                     </span>
                     <span className="block truncate text-[9px] font-semibold leading-3 text-[color:var(--ink)] sm:text-[10px] sm:leading-3.5">
                       {appointment.title}

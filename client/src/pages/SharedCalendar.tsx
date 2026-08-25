@@ -3,6 +3,7 @@ import { addMonths, format } from "date-fns";
 import { ChevronLeft, ChevronRight, Eye, ExternalLink, Link2, MapPin } from "lucide-react";
 import { useRoute } from "wouter";
 import DayAppointmentsDialog from "@/components/DayAppointmentsDialog";
+import InstallAppButton from "@/components/InstallAppButton";
 import MonthGrid from "@/components/MonthGrid";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -30,7 +31,7 @@ export default function SharedCalendar() {
             <h1 className="font-serif text-4xl leading-none tracking-[-0.055em] text-[color:var(--ink)] sm:text-5xl">{sharedView.data?.label || "Shared calendar"}</h1>
             <p className="mt-3 max-w-xl text-sm leading-6 text-[color:var(--muted)]">This view is shared for reference. Changes can only be made by the calendar owner.</p>
           </div>
-          <div className="rounded-full border border-[color:var(--line)] bg-[color:var(--paper)] px-4 py-2 text-xs font-semibold text-[color:var(--muted)]">Secure link · Read-only access</div>
+          <div className="flex flex-wrap items-center gap-2"><InstallAppButton /><div className="rounded-full border border-[color:var(--line)] bg-[color:var(--paper)] px-4 py-2 text-xs font-semibold text-[color:var(--muted)]">Secure link · Read-only access</div></div>
         </header>
         <div className="mb-4 flex items-center justify-between gap-3"><div className="flex items-center gap-1"><Button variant="ghost" size="icon" aria-label="Previous month" onClick={() => setMonth(value => addMonths(value, -1))}><ChevronLeft className="h-5 w-5" /></Button><Button variant="ghost" size="icon" aria-label="Next month" onClick={() => setMonth(value => addMonths(value, 1))}><ChevronRight className="h-5 w-5" /></Button><Button variant="ghost" size="sm" onClick={() => setMonth(new Date())} className="ml-1 text-xs font-semibold text-[color:var(--accent-strong)]">Today</Button></div><h2 className="font-serif text-2xl font-semibold tracking-[-0.035em] text-[color:var(--ink)] sm:text-3xl">{format(month, "MMMM yyyy")}</h2></div>
         <MonthGrid month={month} appointments={appointments} onBrowseDay={day => setDetailDay(day)} onOverflowClick={day => setDetailDay(day)} readOnly />

@@ -16,17 +16,28 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 
-const appointmentFields = z.object({
+const appointmentFieldObject = z.object({
   startsAt: z.date(),
   durationMinutes: z.number().int().min(1).max(1_440),
   title: z.string().trim().min(1).max(240),
   location: z.string().trim().max(320).optional().or(z.literal("")),
   url: z.string().trim().url().max(2048).optional().or(z.literal("")),
+  recurrenceFrequency: z.enum(["none", "daily", "weekly", "monthly"]).default("none"),
+  recurrenceUntil: z.date().nullable().optional(),
 });
+
+const validateAppointmentRecurrence = (values: z.infer<typeof appointmentFieldObject>, context: z.RefinementCtx) => {
+  if (values.recurrenceFrequency !== "none" && values.recurrenceUntil && values.recurrenceUntil < values.startsAt) {
+    context.addIssue({ code: "custom", message: "The repeat end date must be after the first appointment.", path: ["recurrenceUntil"] });
+  }
+};
+
+const appointmentFields = appointmentFieldObject.superRefine(validateAppointmentRecurrence);
 
 const rangeFields = z
   .object({ start: z.date(), end: z.date() })
-  .refine(({ start, end }) => end > start, { message: "End must be after start" });
+  .refine(({ start, end }) => end > start, { message: "End must be after start" })
+  .refine(({ start, end }) => end.getTime() - start.getTime() <= 366 * 24 * 60 * 60 * 1000, { message: "Calendar ranges are limited to one year." });
 
 function optionalText(value: string | undefined) {
   const trimmed = value?.trim();
@@ -55,10 +66,11 @@ export const appRouter = router({
         ...input,
         location: optionalText(input.location),
         url: optionalText(input.url),
+        recurrenceUntil: input.recurrenceFrequency === "none" ? null : input.recurrenceUntil ?? null,
       })
     ),
     update: protectedProcedure
-      .input(appointmentFields.extend({ id: z.number().int().positive() }))
+      .input(appointmentFieldObject.extend({ id: z.number().int().positive() }).superRefine(validateAppointmentRecurrence))
       .mutation(({ ctx, input }) =>
         updateAppointmentForUser(ctx.user.id, input.id, {
           startsAt: input.startsAt,
@@ -66,6 +78,8 @@ export const appRouter = router({
           title: input.title,
           location: optionalText(input.location),
           url: optionalText(input.url),
+          recurrenceFrequency: input.recurrenceFrequency,
+          recurrenceUntil: input.recurrenceFrequency === "none" ? null : input.recurrenceUntil ?? null,
         })
       ),
     delete: protectedProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ ctx, input }) => {

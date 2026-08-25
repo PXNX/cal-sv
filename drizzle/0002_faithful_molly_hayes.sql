@@ -1,0 +1,2 @@
+ALTER TABLE `appointments` ADD `recurrenceFrequency` enum('none','daily','weekly','monthly') DEFAULT 'none' NOT NULL;--> statement-breakpoint
+ALTER TABLE `appointments` ADD `recurrenceUntil` timestamp;

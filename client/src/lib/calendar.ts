@@ -10,12 +10,15 @@ import {
 } from "date-fns";
 
 export type CalendarAppointment = {
-  id: number;
+  id: string;
+  parentId: number;
   startsAt: Date;
   durationMinutes: number;
   title: string;
   location: string | null;
   url: string | null;
+  recurrenceFrequency: "none" | "daily" | "weekly" | "monthly";
+  recurrenceUntil: Date | null;
 };
 
 export function getMonthRange(date: Date) {

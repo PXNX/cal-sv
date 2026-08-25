@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CalendarAppointment, formatDateInput, formatTimeInput, fromLocalInputs } from "@/lib/calendar";
 
+type RecurrenceFrequency = "none" | "daily" | "weekly" | "monthly";
+
 type AppointmentDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -18,6 +20,8 @@ type AppointmentDialogProps = {
     title: string;
     location: string;
     url: string;
+    recurrenceFrequency: RecurrenceFrequency;
+    recurrenceUntil: Date | null;
   }) => Promise<void>;
   onDelete?: () => Promise<void>;
   saving?: boolean;
@@ -38,6 +42,8 @@ export default function AppointmentDialog({
   const [title, setTitle] = useState("");
   const [location, setLocation] = useState("");
   const [url, setUrl] = useState("");
+  const [recurrenceFrequency, setRecurrenceFrequency] = useState<RecurrenceFrequency>("none");
+  const [recurrenceUntil, setRecurrenceUntil] = useState("");
 
   useEffect(() => {
     const source = appointment ? new Date(appointment.startsAt) : defaultDate;
@@ -47,6 +53,8 @@ export default function AppointmentDialog({
     setTitle(appointment?.title ?? "");
     setLocation(appointment?.location ?? "");
     setUrl(appointment?.url ?? "");
+    setRecurrenceFrequency(appointment?.recurrenceFrequency ?? "none");
+    setRecurrenceUntil(appointment?.recurrenceUntil ? formatDateInput(new Date(appointment.recurrenceUntil)) : "");
   }, [appointment, defaultDate, open]);
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -57,6 +65,8 @@ export default function AppointmentDialog({
       title: title.trim(),
       location: location.trim(),
       url: url.trim(),
+      recurrenceFrequency,
+      recurrenceUntil: recurrenceFrequency !== "none" && recurrenceUntil ? fromLocalInputs(recurrenceUntil, "23:59") : null,
     });
   };
 
@@ -106,6 +116,21 @@ export default function AppointmentDialog({
           <div className="space-y-2">
             <Label htmlFor="appointment-url" className="flex items-center gap-2"><LinkIcon className="h-3.5 w-3.5" /> URL <span className="font-normal text-muted-foreground">(optional)</span></Label>
             <Input id="appointment-url" type="url" value={url} onChange={event => setUrl(event.target.value)} maxLength={2048} placeholder="https://" />
+          </div>
+          <div className="rounded-xl border border-[color:var(--line)] bg-[color:var(--paper-deep)]/45 p-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="appointment-repeat">Repeat</Label>
+                <select id="appointment-repeat" value={recurrenceFrequency} onChange={event => setRecurrenceFrequency(event.target.value as RecurrenceFrequency)} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                  <option value="none">Does not repeat</option>
+                  <option value="daily">Every day</option>
+                  <option value="weekly">Every week</option>
+                  <option value="monthly">Every month</option>
+                </select>
+              </div>
+              {recurrenceFrequency !== "none" ? <div className="space-y-2"><Label htmlFor="appointment-repeat-until">Repeat until <span className="font-normal text-muted-foreground">(optional)</span></Label><Input id="appointment-repeat-until" type="date" min={date} value={recurrenceUntil} onChange={event => setRecurrenceUntil(event.target.value)} /></div> : null}
+            </div>
+            {recurrenceFrequency !== "none" ? <p className="mt-3 text-xs leading-5 text-[color:var(--muted)]">Editing or deleting this appointment changes the entire series.</p> : null}
           </div>
           <DialogFooter className="gap-3 border-t border-[color:var(--line)] pt-5 sm:justify-between">
             {appointment && onDelete ? (

@@ -1,0 +1,20 @@
+{
+  "name": "Cal SV — Intentional time, clearly shared",
+  "short_name": "Cal SV",
+  "description": "A private calendar workspace with revocable read-only sharing links.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf8ef",
+  "theme_color": "#1f312c",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/manus-storage/cal-sv-app-icon_0ea3c8de.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

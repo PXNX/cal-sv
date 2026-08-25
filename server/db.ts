@@ -1,13 +1,13 @@
-import { and, asc, eq, gte, isNull, lt } from "drizzle-orm";
+import { and, asc, eq, gte, isNull, lt, ne, or } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
-  Appointment,
   calendarShareLinks,
   InsertAppointment,
   InsertUser,
   appointments,
   users,
 } from "../drizzle/schema";
+import { expandAppointments } from "./recurrence";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -105,17 +105,20 @@ function requireDatabase<T>(db: T | null): T {
 
 export async function listAppointmentsForUser(userId: number, range: { start: Date; end: Date }) {
   const db = requireDatabase(await getDb());
-  return db
+  const series = await db
     .select()
     .from(appointments)
     .where(
       and(
         eq(appointments.userId, userId),
-        gte(appointments.startsAt, range.start),
-        lt(appointments.startsAt, range.end)
+        lt(appointments.startsAt, range.end),
+        or(gte(appointments.startsAt, range.start), ne(appointments.recurrenceFrequency, "none")),
+        or(isNull(appointments.recurrenceUntil), gte(appointments.recurrenceUntil, range.start))
       )
     )
     .orderBy(asc(appointments.startsAt));
+
+  return expandAppointments(series, range);
 }
 
 export async function createAppointmentForUser(
@@ -130,7 +133,7 @@ export async function createAppointmentForUser(
 export async function updateAppointmentForUser(
   userId: number,
   appointmentId: number,
-  values: Pick<InsertAppointment, "startsAt" | "durationMinutes" | "title" | "location" | "url">
+  values: Pick<InsertAppointment, "startsAt" | "durationMinutes" | "title" | "location" | "url" | "recurrenceFrequency" | "recurrenceUntil">
 ) {
   const db = requireDatabase(await getDb());
   const result = await db

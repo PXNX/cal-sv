@@ -13,3 +13,12 @@
 - [x] Make overflowing same-day appointments fully accessible in the owner and public calendar views.
 - [x] Add automated owner-scoped appointment update and deletion lifecycle tests.
 - [x] Update the requested GitHub repository metadata to describe Cal SV accurately.
+- [x] Add an installable web app manifest, icons, and offline-ready service worker configuration.
+- [x] Optimize the owner and shared calendar interfaces for mobile installation and desktop use.
+- [x] Persist recurring appointment rules and expand recurring occurrences safely in calendar views.
+- [x] Add recurring appointment controls, including frequency and an optional recurrence end date.
+- [x] Add tests for recurrence expansion and update documentation for installation and recurring events.
+- [ ] Validate the enhanced project, save a checkpoint, and synchronize the update to PXNX/cal-sv.
+- [x] Cache the installable app shell and navigation requests for safe offline launch behavior.
+- [x] Verify offline launch for the owner and shared app shells and ensure service-worker precaching remains resilient when the app icon redirects.
+- [x] Run a browser-level offline simulation for owner and shared routes and record the service-worker fallback result.
