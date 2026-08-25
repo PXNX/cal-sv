@@ -9,7 +9,7 @@
 - [x] Build a responsive, sign-in-free read-only shared calendar route.
 - [x] Add automated tests for authorization, appointment lifecycle, and share-link revocation.
 - [x] Add project documentation and GitHub repository metadata.
-- [ ] Validate the responsive interface, save a project checkpoint, and push the completed implementation to PXNX/cal-sv.
+- [x] Validate the responsive interface, save a project checkpoint, and push the completed implementation to PXNX/cal-sv.
 - [x] Make overflowing same-day appointments fully accessible in the owner and public calendar views.
 - [x] Add automated owner-scoped appointment update and deletion lifecycle tests.
 - [x] Update the requested GitHub repository metadata to describe Cal SV accurately.
