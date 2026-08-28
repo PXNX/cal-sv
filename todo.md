@@ -18,7 +18,7 @@
 - [x] Persist recurring appointment rules and expand recurring occurrences safely in calendar views.
 - [x] Add recurring appointment controls, including frequency and an optional recurrence end date.
 - [x] Add tests for recurrence expansion and update documentation for installation and recurring events.
-- [ ] Validate the enhanced project, save a checkpoint, and synchronize the update to PXNX/cal-sv.
+- [x] Validate the enhanced project, save a checkpoint, and synchronize the update to PXNX/cal-sv.
 - [x] Cache the installable app shell and navigation requests for safe offline launch behavior.
 - [x] Verify offline launch for the owner and shared app shells and ensure service-worker precaching remains resilient when the app icon redirects.
 - [x] Run a browser-level offline simulation for owner and shared routes and record the service-worker fallback result.
