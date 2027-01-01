@@ -9,7 +9,9 @@ type InstallPromptEvent = Event & {
 };
 
 export default function InstallAppButton() {
-  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(
+    null
+  );
 
   useEffect(() => {
     const capturePrompt = (event: Event) => {
@@ -27,7 +29,10 @@ export default function InstallAppButton() {
 
   const install = async () => {
     if (!installPrompt) {
-      toast("Install Cal SV from your browser menu", { description: "Choose ‘Add to Home Screen’ or ‘Install app’ to keep it close at hand." });
+      toast("Install Cal SV from your browser menu", {
+        description:
+          "Choose ‘Add to Home Screen’ or ‘Install app’ to keep it close at hand.",
+      });
       return;
     }
     await installPrompt.prompt();
@@ -36,5 +41,21 @@ export default function InstallAppButton() {
     setInstallPrompt(null);
   };
 
-  return <Button variant="outline" size="sm" onClick={() => void install()} className="border-[color:var(--line)] bg-[color:var(--paper)] text-[color:var(--ink)]"><Smartphone className="mr-2 h-3.5 w-3.5" />{installPrompt ? <><Download className="mr-1 h-3.5 w-3.5" /> Install</> : "Add to phone"}</Button>;
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      onClick={() => void install()}
+      className="border-[color:var(--line)] bg-[color:var(--paper)] text-[color:var(--ink)]"
+    >
+      <Smartphone className="mr-2 h-3.5 w-3.5" />
+      {installPrompt ? (
+        <>
+          <Download className="mr-1 h-3.5 w-3.5" /> Install
+        </>
+      ) : (
+        "Add to phone"
+      )}
+    </Button>
+  );
 }

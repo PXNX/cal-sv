@@ -35,12 +35,17 @@ function context(user: TrpcContext["user"] = owner): TrpcContext {
   };
 }
 
-const range = { start: new Date("2026-08-01T00:00:00.000Z"), end: new Date("2026-09-01T00:00:00.000Z") };
+const range = {
+  start: new Date("2026-08-01T00:00:00.000Z"),
+  end: new Date("2026-09-01T00:00:00.000Z"),
+};
 
 describe("calendar routers", () => {
   it("requires authentication before listing an owner's appointments", async () => {
     const caller = appRouter.createCaller(context(null));
-    await expect(caller.appointment.list(range)).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(caller.appointment.list(range)).rejects.toMatchObject({
+      code: "UNAUTHORIZED",
+    });
     expect(db.listAppointmentsForUser).not.toHaveBeenCalled();
   });
 
@@ -56,7 +61,10 @@ describe("calendar routers", () => {
       url: "https://example.test/meeting",
     });
 
-    expect(db.createAppointmentForUser).toHaveBeenCalledWith(owner.id, expect.objectContaining({ title: "Project review" }));
+    expect(db.createAppointmentForUser).toHaveBeenCalledWith(
+      owner.id,
+      expect.objectContaining({ title: "Project review" })
+    );
   });
 
   it("updates an appointment only through its signed-in owner", async () => {
@@ -70,13 +78,21 @@ describe("calendar routers", () => {
       location: "Studio 5",
       url: "https://example.test/updated",
     });
-    expect(db.updateAppointmentForUser).toHaveBeenCalledWith(owner.id, 12, expect.objectContaining({ title: "Updated review" }));
+    expect(db.updateAppointmentForUser).toHaveBeenCalledWith(
+      owner.id,
+      12,
+      expect.objectContaining({ title: "Updated review" })
+    );
   });
 
   it("reports a missing appointment when deletion is not scoped to the owner", async () => {
-    vi.mocked(db.deleteAppointmentForUser).mockResolvedValue({ success: false });
+    vi.mocked(db.deleteAppointmentForUser).mockResolvedValue({
+      success: false,
+    });
     const caller = appRouter.createCaller(context());
-    await expect(caller.appointment.delete({ id: 99 })).rejects.toMatchObject({ code: "NOT_FOUND" });
+    await expect(caller.appointment.delete({ id: 99 })).rejects.toMatchObject({
+      code: "NOT_FOUND",
+    });
     expect(db.deleteAppointmentForUser).toHaveBeenCalledWith(owner.id, 99);
   });
 
@@ -84,7 +100,9 @@ describe("calendar routers", () => {
     vi.mocked(db.getActiveShareLinkByToken).mockResolvedValue(undefined);
     const caller = appRouter.createCaller(context(null));
 
-    await expect(caller.shareLink.publicView({ token: "z".repeat(32), range })).resolves.toEqual({
+    await expect(
+      caller.shareLink.publicView({ token: "z".repeat(32), range })
+    ).resolves.toEqual({
       available: false,
       label: null,
       appointments: [],
@@ -104,9 +122,16 @@ describe("calendar routers", () => {
     vi.mocked(db.listAppointmentsForUser).mockResolvedValue([]);
     const caller = appRouter.createCaller(context(null));
 
-    const result = await caller.shareLink.publicView({ token: "a".repeat(32), range });
+    const result = await caller.shareLink.publicView({
+      token: "a".repeat(32),
+      range,
+    });
 
-    expect(result).toEqual({ available: true, label: "Travel availability", appointments: [] });
+    expect(result).toEqual({
+      available: true,
+      label: "Travel availability",
+      appointments: [],
+    });
     expect(db.listAppointmentsForUser).toHaveBeenCalledWith(owner.id, range);
   });
 
@@ -116,6 +141,9 @@ describe("calendar routers", () => {
 
     await caller.shareLink.revoke({ token: "b".repeat(32) });
 
-    expect(db.revokeShareLinkForUser).toHaveBeenCalledWith(owner.id, "b".repeat(32));
+    expect(db.revokeShareLinkForUser).toHaveBeenCalledWith(
+      owner.id,
+      "b".repeat(32)
+    );
   });
 });

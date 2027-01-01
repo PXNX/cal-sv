@@ -92,10 +92,7 @@
       "indexes": {
         "appointments_user_start_idx": {
           "name": "appointments_user_start_idx",
-          "columns": [
-            "userId",
-            "startsAt"
-          ],
+          "columns": ["userId", "startsAt"],
           "isUnique": false
         }
       },
@@ -104,12 +101,8 @@
           "name": "appointments_userId_users_id_fk",
           "tableFrom": "appointments",
           "tableTo": "users",
-          "columnsFrom": [
-            "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["userId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -117,9 +110,7 @@
       "compositePrimaryKeys": {
         "appointments_id": {
           "name": "appointments_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {},
@@ -176,9 +167,7 @@
       "indexes": {
         "calendar_share_links_user_idx": {
           "name": "calendar_share_links_user_idx",
-          "columns": [
-            "userId"
-          ],
+          "columns": ["userId"],
           "isUnique": false
         }
       },
@@ -187,12 +176,8 @@
           "name": "calendarShareLinks_userId_users_id_fk",
           "tableFrom": "calendarShareLinks",
           "tableTo": "users",
-          "columnsFrom": [
-            "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["userId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -200,17 +185,13 @@
       "compositePrimaryKeys": {
         "calendarShareLinks_id": {
           "name": "calendarShareLinks_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {
         "calendarShareLinks_token_unique": {
           "name": "calendarShareLinks_token_unique",
-          "columns": [
-            "token"
-          ]
+          "columns": ["token"]
         }
       },
       "checkConstraint": {}
@@ -292,17 +273,13 @@
       "compositePrimaryKeys": {
         "users_id": {
           "name": "users_id",
-          "columns": [
-            "id"
-          ]
+          "columns": ["id"]
         }
       },
       "uniqueConstraints": {
         "users_openId_unique": {
           "name": "users_openId_unique",
-          "columns": [
-            "openId"
-          ]
+          "columns": ["openId"]
         }
       },
       "checkConstraint": {}

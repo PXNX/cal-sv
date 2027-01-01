@@ -8,7 +8,7 @@ import {
   users,
 } from "../drizzle/schema";
 import { expandAppointments } from "./recurrence";
-import { ENV } from './_core/env';
+import { ENV } from "./_core/env";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -63,8 +63,8 @@ export async function upsertUser(user: InsertUser): Promise<void> {
       values.role = user.role;
       updateSet.role = user.role;
     } else if (user.openId === ENV.ownerOpenId) {
-      values.role = 'admin';
-      updateSet.role = 'admin';
+      values.role = "admin";
+      updateSet.role = "admin";
     }
 
     if (!values.lastSignedIn) {
@@ -91,7 +91,11 @@ export async function getUserByOpenId(openId: string) {
     return undefined;
   }
 
-  const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
+  const result = await db
+    .select()
+    .from(users)
+    .where(eq(users.openId, openId))
+    .limit(1);
 
   return result.length > 0 ? result[0] : undefined;
 }
@@ -103,7 +107,10 @@ function requireDatabase<T>(db: T | null): T {
   return db;
 }
 
-export async function listAppointmentsForUser(userId: number, range: { start: Date; end: Date }) {
+export async function listAppointmentsForUser(
+  userId: number,
+  range: { start: Date; end: Date }
+) {
   const db = requireDatabase(await getDb());
   const series = await db
     .select()
@@ -112,8 +119,14 @@ export async function listAppointmentsForUser(userId: number, range: { start: Da
       and(
         eq(appointments.userId, userId),
         lt(appointments.startsAt, range.end),
-        or(gte(appointments.startsAt, range.start), ne(appointments.recurrenceFrequency, "none")),
-        or(isNull(appointments.recurrenceUntil), gte(appointments.recurrenceUntil, range.start))
+        or(
+          gte(appointments.startsAt, range.start),
+          ne(appointments.recurrenceFrequency, "none")
+        ),
+        or(
+          isNull(appointments.recurrenceUntil),
+          gte(appointments.recurrenceUntil, range.start)
+        )
       )
     )
     .orderBy(asc(appointments.startsAt));
@@ -133,22 +146,38 @@ export async function createAppointmentForUser(
 export async function updateAppointmentForUser(
   userId: number,
   appointmentId: number,
-  values: Pick<InsertAppointment, "startsAt" | "durationMinutes" | "title" | "location" | "url" | "recurrenceFrequency" | "recurrenceUntil">
+  values: Pick<
+    InsertAppointment,
+    | "startsAt"
+    | "durationMinutes"
+    | "title"
+    | "location"
+    | "url"
+    | "recurrenceFrequency"
+    | "recurrenceUntil"
+  >
 ) {
   const db = requireDatabase(await getDb());
   const result = await db
     .update(appointments)
     .set(values)
-    .where(and(eq(appointments.id, appointmentId), eq(appointments.userId, userId)));
+    .where(
+      and(eq(appointments.id, appointmentId), eq(appointments.userId, userId))
+    );
 
   return { success: result[0].affectedRows > 0 } as const;
 }
 
-export async function deleteAppointmentForUser(userId: number, appointmentId: number) {
+export async function deleteAppointmentForUser(
+  userId: number,
+  appointmentId: number
+) {
   const db = requireDatabase(await getDb());
   const result = await db
     .delete(appointments)
-    .where(and(eq(appointments.id, appointmentId), eq(appointments.userId, userId)));
+    .where(
+      and(eq(appointments.id, appointmentId), eq(appointments.userId, userId))
+    );
 
   return { success: result[0].affectedRows > 0 } as const;
 }
@@ -162,7 +191,11 @@ export async function listShareLinksForUser(userId: number) {
     .orderBy(asc(calendarShareLinks.createdAt));
 }
 
-export async function createShareLinkForUser(userId: number, token: string, label: string) {
+export async function createShareLinkForUser(
+  userId: number,
+  token: string,
+  label: string
+) {
   const db = requireDatabase(await getDb());
   await db.insert(calendarShareLinks).values({ userId, token, label });
   return { token, label };
@@ -189,7 +222,12 @@ export async function getActiveShareLinkByToken(token: string) {
   const result = await db
     .select()
     .from(calendarShareLinks)
-    .where(and(eq(calendarShareLinks.token, token), isNull(calendarShareLinks.revokedAt)))
+    .where(
+      and(
+        eq(calendarShareLinks.token, token),
+        isNull(calendarShareLinks.revokedAt)
+      )
+    )
     .limit(1);
 
   return result[0];

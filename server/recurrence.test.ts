@@ -12,23 +12,69 @@ const base = {
   updatedAt: new Date("2026-01-01T00:00:00.000Z"),
 };
 
-const range = { start: new Date("2026-08-01T00:00:00.000Z"), end: new Date("2026-09-01T00:00:00.000Z") };
+const range = {
+  start: new Date("2026-08-01T00:00:00.000Z"),
+  end: new Date("2026-09-01T00:00:00.000Z"),
+};
 
 describe("expandAppointments", () => {
   it("keeps one-time appointments inside the requested range", () => {
-    const occurrences = expandAppointments([{ ...base, startsAt: new Date("2026-08-10T09:00:00.000Z"), recurrenceFrequency: "none" as const, recurrenceUntil: null }], range);
+    const occurrences = expandAppointments(
+      [
+        {
+          ...base,
+          startsAt: new Date("2026-08-10T09:00:00.000Z"),
+          recurrenceFrequency: "none" as const,
+          recurrenceUntil: null,
+        },
+      ],
+      range
+    );
     expect(occurrences).toHaveLength(1);
-    expect(occurrences[0]).toMatchObject({ parentId: 7, id: "7@1786352400000" });
+    expect(occurrences[0]).toMatchObject({
+      parentId: 7,
+      id: "7@1786352400000",
+    });
   });
 
   it("expands weekly series from a start before the displayed month", () => {
-    const occurrences = expandAppointments([{ ...base, startsAt: new Date("2026-07-27T09:00:00.000Z"), recurrenceFrequency: "weekly" as const, recurrenceUntil: null }], range);
+    const occurrences = expandAppointments(
+      [
+        {
+          ...base,
+          startsAt: new Date("2026-07-27T09:00:00.000Z"),
+          recurrenceFrequency: "weekly" as const,
+          recurrenceUntil: null,
+        },
+      ],
+      range
+    );
     expect(occurrences).toHaveLength(5);
-    expect(occurrences.map(item => item.startsAt.toISOString().slice(0, 10))).toEqual(["2026-08-03", "2026-08-10", "2026-08-17", "2026-08-24", "2026-08-31"]);
+    expect(
+      occurrences.map(item => item.startsAt.toISOString().slice(0, 10))
+    ).toEqual([
+      "2026-08-03",
+      "2026-08-10",
+      "2026-08-17",
+      "2026-08-24",
+      "2026-08-31",
+    ]);
   });
 
   it("stops recurrence after its inclusive end date", () => {
-    const occurrences = expandAppointments([{ ...base, startsAt: new Date("2026-08-01T09:00:00.000Z"), recurrenceFrequency: "daily" as const, recurrenceUntil: new Date("2026-08-03T23:59:00.000Z") }], range);
-    expect(occurrences.map(item => item.startsAt.toISOString().slice(0, 10))).toEqual(["2026-08-01", "2026-08-02", "2026-08-03"]);
+    const occurrences = expandAppointments(
+      [
+        {
+          ...base,
+          startsAt: new Date("2026-08-01T09:00:00.000Z"),
+          recurrenceFrequency: "daily" as const,
+          recurrenceUntil: new Date("2026-08-03T23:59:00.000Z"),
+        },
+      ],
+      range
+    );
+    expect(
+      occurrences.map(item => item.startsAt.toISOString().slice(0, 10))
+    ).toEqual(["2026-08-01", "2026-08-02", "2026-08-03"]);
   });
 });

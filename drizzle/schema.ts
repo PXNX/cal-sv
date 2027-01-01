@@ -1,4 +1,12 @@
-import { index, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import {
+  index,
+  int,
+  mysqlEnum,
+  mysqlTable,
+  text,
+  timestamp,
+  varchar,
+} from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -38,14 +46,21 @@ export const appointments = mysqlTable(
     title: varchar("title", { length: 240 }).notNull(),
     location: varchar("location", { length: 320 }),
     url: varchar("url", { length: 2048 }),
-    recurrenceFrequency: mysqlEnum("recurrenceFrequency", ["none", "daily", "weekly", "monthly"])
+    recurrenceFrequency: mysqlEnum("recurrenceFrequency", [
+      "none",
+      "daily",
+      "weekly",
+      "monthly",
+    ])
       .notNull()
       .default("none"),
     recurrenceUntil: timestamp("recurrenceUntil"),
     createdAt: timestamp("createdAt").defaultNow().notNull(),
     updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   },
-  table => [index("appointments_user_start_idx").on(table.userId, table.startsAt)]
+  table => [
+    index("appointments_user_start_idx").on(table.userId, table.startsAt),
+  ]
 );
 
 /** An unguessable, revocable public token granting read-only access to one owner's calendar. */
@@ -57,7 +72,9 @@ export const calendarShareLinks = mysqlTable(
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
     token: varchar("token", { length: 64 }).notNull().unique(),
-    label: varchar("label", { length: 120 }).notNull().default("Shared calendar"),
+    label: varchar("label", { length: 120 })
+      .notNull()
+      .default("Shared calendar"),
     revokedAt: timestamp("revokedAt"),
     createdAt: timestamp("createdAt").defaultNow().notNull(),
   },

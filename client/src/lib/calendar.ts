@@ -51,6 +51,11 @@ export function fromLocalInputs(date: string, time: string) {
   return new Date(year, month - 1, day, hour, minute, 0, 0);
 }
 
-export function appointmentsOnDay(appointments: CalendarAppointment[], day: Date) {
-  return appointments.filter(appointment => isSameDay(new Date(appointment.startsAt), day));
+export function appointmentsOnDay(
+  appointments: CalendarAppointment[],
+  day: Date
+) {
+  return appointments.filter(appointment =>
+    isSameDay(new Date(appointment.startsAt), day)
+  );
 }

@@ -43,7 +43,10 @@ export async function createApp() {
   return { app, server };
 }
 
-export async function listen(app: express.Express, server: ReturnType<typeof createServer>) {
+export async function listen(
+  app: express.Express,
+  server: ReturnType<typeof createServer>
+) {
   const preferredPort = parseInt(process.env.PORT || "3000");
   const port = await findAvailablePort(preferredPort);
   if (port !== preferredPort) {

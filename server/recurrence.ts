@@ -17,14 +17,24 @@ function advance(date: Date, frequency: Appointment["recurrenceFrequency"]) {
 }
 
 /** Expands stored series inside a requested range without materializing extra database rows. */
-export function expandAppointments(appointments: Appointment[], range: { start: Date; end: Date }): CalendarOccurrence[] {
+export function expandAppointments(
+  appointments: Appointment[],
+  range: { start: Date; end: Date }
+): CalendarOccurrence[] {
   const occurrences: CalendarOccurrence[] = [];
 
   for (const appointment of appointments) {
     const frequency = appointment.recurrenceFrequency;
     if (frequency === "none") {
-      if (appointment.startsAt >= range.start && appointment.startsAt < range.end) {
-        occurrences.push({ ...appointment, id: `${appointment.id}@${appointment.startsAt.getTime()}`, parentId: appointment.id });
+      if (
+        appointment.startsAt >= range.start &&
+        appointment.startsAt < range.end
+      ) {
+        occurrences.push({
+          ...appointment,
+          id: `${appointment.id}@${appointment.startsAt.getTime()}`,
+          parentId: appointment.id,
+        });
       }
       continue;
     }
@@ -32,7 +42,8 @@ export function expandAppointments(appointments: Appointment[], range: { start: 
     let current = new Date(appointment.startsAt);
     let generated = 0;
     while (current < range.end && generated < MAX_OCCURRENCES_PER_SERIES) {
-      if (appointment.recurrenceUntil && current > appointment.recurrenceUntil) break;
+      if (appointment.recurrenceUntil && current > appointment.recurrenceUntil)
+        break;
       if (current >= range.start) {
         occurrences.push({
           ...appointment,
@@ -46,5 +57,7 @@ export function expandAppointments(appointments: Appointment[], range: { start: 
     }
   }
 
-  return occurrences.sort((left, right) => left.startsAt.getTime() - right.startsAt.getTime());
+  return occurrences.sort(
+    (left, right) => left.startsAt.getTime() - right.startsAt.getTime()
+  );
 }
