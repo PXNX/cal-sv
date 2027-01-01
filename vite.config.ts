@@ -183,5 +183,10 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
+    watch: {
+      ignored: (path) =>
+        /[\\/](node_modules|\.git|build|dist|\.vercel)[\\/]/.test(path) ||
+        (path.includes(".svelte-kit") && !path.includes("paraglide")),
+    },
   },
 });
