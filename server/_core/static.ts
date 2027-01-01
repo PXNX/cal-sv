@@ -2,8 +2,19 @@ import express, { type Express } from "express";
 import fs from "fs";
 import path from "path";
 
+function findStaticDir() {
+  const candidates = [
+    path.join(path.dirname(process.execPath), "public"),
+    path.resolve(process.cwd(), "dist", "public"),
+    path.resolve(process.cwd(), "public"),
+  ];
+  return (
+    candidates.find(candidate => fs.existsSync(candidate)) ?? candidates[0]
+  );
+}
+
 export function serveStatic(app: Express) {
-  const distPath = path.join(path.dirname(process.execPath), "public");
+  const distPath = findStaticDir();
   if (!fs.existsSync(distPath)) {
     console.error(
       `Could not find the build directory: ${distPath}, make sure to build the client first`
