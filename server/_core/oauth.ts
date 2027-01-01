@@ -4,7 +4,6 @@ import {
   OAUTH_STATE_COOKIE,
   decodeOAuthState,
 } from "@shared/const";
-import { parseCookie as parseCookieHeader } from "cookie";
 import type { Express, Request, Response } from "express";
 import * as db from "../db";
 import { getSessionCookieOptions } from "./cookies";
@@ -29,9 +28,9 @@ export function registerOAuthRoutes(app: Express) {
     // startLogin set in the browser that began this login. An attacker can
     // forge `state`, but cannot plant this cookie in the victim's browser.
     const { nonce } = decodeOAuthState(state);
-    const expectedNonce = parseCookieHeader(req.headers.cookie ?? "")[
+    const expectedNonce = new Bun.CookieMap(req.headers.cookie ?? "").get(
       OAUTH_STATE_COOKIE
-    ];
+    );
     if (!nonce || nonce !== expectedNonce) {
       res.status(403).json({ error: "invalid oauth state" });
       return;

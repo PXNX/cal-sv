@@ -1,4 +1,3 @@
-import "dotenv/config";
 import { createApp, listen } from "./app";
 import { setupVite } from "./vite";
 

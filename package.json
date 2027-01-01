@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "BUN_JSC_forceRAMSize=268435456 NODE_ENV=development bun --smol --watch server/_core/dev.ts",
-    "build": "bun --smol x vite build && bun compile server/_core/index.ts --outfile dist/server --aot-allow-code-from-disk",
+    "build": "bun --smol x vite build && bun compile server/_core/index.ts --outfile dist/server --aot-allow-code-from-disk --compile-autoload-dotenv",
     "start": "NODE_ENV=production ./dist/server",
     "check": "bun --smol check --no-script",
     "format": "bun --smol run fmt",
@@ -18,8 +18,6 @@
     "test:watch": "bun --smol x vitest"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1200.0",
-    "@aws-sdk/s3-request-presigner": "^3.1200.0",
     "@hookform/resolvers": "^7.1.2",
     "@radix-ui/react-accordion": "^1.3.8",
     "@radix-ui/react-alert-dialog": "^1.2.8",
@@ -51,13 +49,10 @@
     "@trpc/client": "^11.37.2",
     "@trpc/react-query": "^11.37.2",
     "@trpc/server": "^11.37.2",
-    "axios": "^1.23.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "cookie": "^2.0.2",
     "date-fns": "^4.4.0",
-    "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "embla-carousel-react": "^8.6.0",
     "express": "^5.3.0",
@@ -66,7 +61,6 @@
     "jose": "^6.3.1",
     "lucide-react": "^1.98.0",
     "mysql2": "^3.27.0",
-    "nanoid": "^6.0.2",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-day-picker": "^10.0.3",
@@ -101,7 +95,8 @@
     "tw-animate-css": "^1.5.0",
     "vite": "^8.4.6",
     "vite-plugin-manus-runtime": "^0.0.59",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "@types/bun": "^1.5.0"
   },
   "packageManager": "bun@1.5.0",
   "patchedDependencies": {
