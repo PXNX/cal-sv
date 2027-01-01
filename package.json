@@ -4,7 +4,7 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "NODE_ENV=development bun --smol --watch server/_core/dev.ts",
+    "dev": "BUN_JSC_forceRAMSize=268435456 NODE_ENV=development bun --smol --watch server/_core/dev.ts",
     "build": "bun --smol x vite build && bun compile server/_core/index.ts --outfile dist/server --aot-allow-code-from-disk",
     "start": "NODE_ENV=production ./dist/server",
     "check": "bun --smol check --no-script",
